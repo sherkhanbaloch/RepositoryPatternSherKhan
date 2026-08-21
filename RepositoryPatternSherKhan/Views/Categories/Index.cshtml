@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "View Categories";
+}
+
+<section class="ve-section ve-elements-section">
+    <div class="container">
+
+        <!-- BUTTONS -->
+        <div class="ve-el-block">
+            <h3 class="ve-el-title"><span>-</span> Category Management</h3>
+            <a asp-action="Create" class="ve-btn-primary">Add New Category</a>
+            <div class="ve-process-grid">
+                @foreach (var category in Model)
+                {
+                    <div class="ve-process-step mx-4">
+                        <div class="ve-process-num">@category.Name</div>
+                        <h5>@category.CategoryNumber</h5>
+                        <div class="d-flex justify-content-between">
+                            <a class="text-primary" asp-action="Edit" asp-route-id="@category.Id"><i class="fa fa-pencil"></i></a>
+                            <a class="text-danger" asp-action="Delete" asp-route-id="@category.Id"><i class="fa fa-trash"></i></a>
+                        </div>
+                    </div>
+                }
+            </div>
+
+        </div>
+
+    </div>
+</section>

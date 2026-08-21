@@ -1,0 +1,72 @@
+﻿@{
+    Layout = null;
+}
+
+@using RepositoryPatternSherKhan.ViewModels
+
+@model LoginVM
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Financial Tracker By Sher Khan">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <title>Login - Financial Tracker</title>
+    <link rel="icon" href="~/img/core-img/favicon.ico">
+    <link rel="stylesheet" href="~/style.css">
+    <link rel="stylesheet" href="~/css/custom-override.css">
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div class="preloader d-flex align-items-center justify-content-center">
+        <div class="lds-ellipsis"><div></div><div></div><div></div><div></div></div>
+    </div>
+
+
+    <section class="ve-section ve-elements-section">
+        <div class="container">
+
+            <!-- CONTACT FORM -->
+            <div class="ve-el-block">
+                <h3 class="ve-el-title"><span>SK</span> Financial Tracker - Login</h3>
+                <div class="ve-contact-form-wrap" style="margin:auto;">
+                    <form class="ve-contact-form" asp-action="Login" asp-controller="Auth" method="post">
+                        <div class="ve-form-row">
+                            <div class="ve-form-group"><label>User Name</label><input asp-for=UserName" "placeholder=" Enter User Name"></div>
+                        </div>
+                        <div class="ve-form-row">
+                            <div class="ve-form-group"><label>Password</label><input asp-for=Password" "placeholder=" Enter Password"></div>
+                        </div>
+                        <div class="ve-form-row">
+                            <button type="submit" class="ve-btn-primary">Login</button>
+                        </div>
+                    </form>
+
+                    @if (ViewData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @ViewData["ErrorMessage"]
+                        </div>
+                    }
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="~/js/jquery/jquery-2.2.4.min.js"></script>
+    <script src="~/js/bootstrap/popper.min.js"></script>
+    <script src="~/js/bootstrap/bootstrap.min.js"></script>
+    <script src="~/js/plugins/plugins.js"></script>
+    <script src="~/js/active.js"></script>
+    <script src="~/js/vaultedge.js"></script>
+
+</body>
+</html>

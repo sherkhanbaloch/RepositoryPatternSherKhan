@@ -1,0 +1,49 @@
+﻿@using RepositoryPatternSherKhan.ViewModels
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+@model DashboardVM
+
+<section class="ve-section ve-elements-section">
+    <div class="container">
+
+        <!-- COUNTERS -->
+        <div class="ve-el-block">
+            <h3 class="ve-el-title"><span>01</span> Dashboard Data</h3>
+            <section class="ve-counter-section" style="border-radius:var(--ve-radius);overflow:hidden;">
+                <div class="container">
+                    <div class="ve-counter-grid">
+                        <div class="ve-counter-item"><i class="fa-solid fa-money-bill-trend-up"></i><span>Rs </span><strong class="counter" data-count="@Model.TotalIncome">0</strong><p>Total Income</p></div>
+                        <div class="ve-counter-item"><i class="fa-solid fa-money-bill-transfer"></i><span>Rs </span><strong class="counter" data-count="@Model.TotalExpenses">0</strong><p>Total Expenses</p></div>
+                        <div class="ve-counter-item"><i class="fa-solid fa-wallet"></i><span>Rs </span><strong class="counter" data-count="@Model.CurrentBalance">0</strong><p>Current Balance</p></div>
+                        <div class="ve-counter-item"><i class="fa-solid fa-table-cells-large"></i><strong class="counter" data-count="@Model.TotalCategories">0</strong><span>+</span><p>Total Categories</p></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SERVICE CARDS -->
+        <div class="ve-el-block">
+            <h3 class="ve-el-title"><span>02</span> Operations</h3>
+            <div class="ve-services-grid">
+                <a asp-action="Index" asp-controller="Income">
+                    <div class="ve-service-card"><div class="ve-service-icon"><i class="icon-profits"></i></div><h4>Income Management</h4><p>View, Add, Update, Delete Income.</p></div>
+                </a>
+                <a asp-action="Index" asp-controller="Expenses">
+                    <div class="ve-service-card"><div class="ve-service-icon"><i class="icon-profits"></i></div><h4>Expense Management</h4><p>View, Add, Update, Delete Expenses.</p></div>
+                </a>
+                <a asp-action="Index" asp-controller="Categories">
+                    <div class="ve-service-card"><div class="ve-service-icon"><i class="icon-profits"></i></div><h4>Category Management</h4><p>View, Add, Update, Delete Categories.</p></div>
+                </a>
+                <a asp-action="Index" asp-controller="Bank">
+                    <div class="ve-service-card"><div class="ve-service-icon"><i class="icon-profits"></i></div><h4>Bank Management</h4><p>View, Add, Update, Delete Banks.</p></div>
+                </a>
+                <a asp-action="BalanceSheet" asp-controller="Reports">
+                    <div class="ve-service-card"><div class="ve-service-icon"><i class="icon-profits"></i></div><h4>BalanceSheet</h4><p>View or Download Report.</p></div>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>

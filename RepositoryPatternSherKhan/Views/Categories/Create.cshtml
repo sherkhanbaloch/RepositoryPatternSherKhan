@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Create Category";
+}
+
+@using RepositoryPatternSherKhan.Models
+
+@model Category
+
+<section class="ve-section ve-elements-section">
+    <div class="container">
+
+        <!-- CONTACT FORM -->
+        <div class="ve-el-block">
+            <h3 class="ve-el-title"><span>-</span> Add Category</h3>
+            <div class="ve-contact-form-wrap" style="max-width:700px; margin:auto;">
+                <form class="ve-contact-form" asp-action="Create" method="post">
+                    <div class="ve-form-row">
+                        <div class="ve-form-group"><label>Name</label><input asp-for="Name" placeholder="Enter Name"></div>
+                        <div class="ve-form-group"><label>Number</label><input asp-for="CategoryNumber" value="@ViewBag.Number" placeholder="Enter Category Number" readonly></div>
+                    </div>
+                    <button type="submit" class="ve-btn-primary">Save Category</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</section>

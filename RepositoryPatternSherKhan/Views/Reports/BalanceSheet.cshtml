@@ -1,0 +1,63 @@
+﻿@using RepositoryPatternSherKhan.DTOs
+@using RepositoryPatternSherKhan.ViewModels
+@{
+    ViewData["Title"] = "Balance Sheet";
+    IEnumerable<BalanceSheetDTO> balanceSheet = ViewBag.BalanceSheetData;
+}
+
+@model BalanceSheetVM
+
+
+<section class="ve-section ve-elements-section">
+    <div class="container">
+
+        <!-- BUTTONS -->
+        <div class="ve-el-block">
+            <h3 class="ve-el-title"><span>-</span> Balance Sheet</h3>
+
+            <form asp-action="BalanceSheet" asp-controller="Reports" method="post">
+                <div class="ve-form-row">
+                    <div class="ve-form-group"><label>From</label><input asp-for="FromDate" type="date" placeholder="Enter From Date"></div>
+                    <div class="ve-form-group"><label>To</label><input asp-for="ToDate" type="date" placeholder="Enter To Date"></div>
+                    <div class="ve-form-group">
+                        <button type="submit" class="ve-btn-white mb-3" style="background:var(--ve-dark);color:#fff;">Get Report</button>
+                    </div>
+                </div>
+            </form>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Income</th>
+                        <th>Expense</th>
+                        <th>Balance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in balanceSheet)
+                    {
+                        <tr>
+                            <td>@item.Date.ToString("dd-MM-yyyy")</td>
+                            <td>@item.Title</td>
+                            <td>@item.Description</td>
+                            <td class="text-success">@item.Income</td>
+                            <td class="text-danger">@item.Expense</td>
+                            <td class="text-primary">@item.Balance</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <form asp-action="PrintBalanceSheet" asp-controller="Reports" method="post">
+                <input type="hidden" asp-for="FromDate" />
+                <input type="hidden" asp-for="ToDate" />
+                <button type="submit" class="ve-btn-white mb-3" style="background:var(--ve-dark);color:#fff;">Print Report</button>
+            </form>
+
+        </div>
+
+    </div>
+</section>
